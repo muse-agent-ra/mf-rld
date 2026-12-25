@@ -1,3 +1,5 @@
+# Run-length decoder: split letters and counts with bytes.translate,
+# then expand each letter by its count and join.
 import os
 
 
