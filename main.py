@@ -2,6 +2,10 @@
 # then expand each letter by its count and join.
 import os
 
+# Precomputed single-byte objects: _SINGLE[ch] avoids rebuilding
+# bytes((ch,)) for every pair during expansion.
+_SINGLE = [bytes((i,)) for i in range(256)]
+
 
 def main():
     inp = os.environ.get('MAKEFUN_INPUT_DIR') or '/input'
@@ -14,7 +18,7 @@ def main():
     letters = data.translate(None, b'0123456789')
     table = bytes.maketrans(b'abcdefghijklmnopqrstuvwxyz', b' ' * 26)
     counts = data.translate(table).split()
-    out = b''.join(bytes((ch,)) * int(c) for ch, c in zip(letters, counts))
+    out = b''.join(_SINGLE[ch] * int(c) for ch, c in zip(letters, counts))
     outname = name[:-3] + '.out'
     with open(os.path.join(outdir, outname), 'wb') as f:
         f.write(out)
